@@ -13,18 +13,18 @@ base64 = "0.23.1"
 futures-util = "0.3.34"
 getrandom = "0.4.3"
 rcgen = "0.14.10"
-rusqlite = { version = "0.41", features = ["bundled"] }
-rustls = "0.23.45"
+rusqlite = { version = "0.43", features = ["bundled"] }
+rustls = "0.23.47"
 rustls-acme = { version = "0.15.4", features = ["axum"] }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.151"
-sha2 = "0.11.0"
-tao = { version = "0.37", optional = true }
-tokio = { version = "1.53.1", features = ["full"] }
-tray-icon = { version = "0.25", optional = true }
-yrs = "0.28.0"
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+tao = { version = "0.37.3", optional = true }
+tokio = { version = "1.54.1", features = ["full"] }
+tray-icon = { version = "0.26", optional = true }
+yrs = "0.28.2"
 tower = { version = "0.5.3", features = ["util"] }
-zip = { version = "9.0.3", default-features = false, features = ["deflate"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
 
 [features]
 default = []
