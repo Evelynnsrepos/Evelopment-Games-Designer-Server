@@ -34,7 +34,7 @@ jobs:
             file: egd-server-linux-x64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -51,7 +51,7 @@ jobs:
           src=server/target/${{ matrix.target }}/release/egd-server
           [ -f "$src.exe" ] && src="$src.exe"
           cp "$src" "dist/${{ matrix.file }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.file }}
           path: dist/*
@@ -60,11 +60,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo install cargo-cyclonedx --locked
       - run: cargo cyclonedx --manifest-path server/Cargo.toml --format json --override-filename egd-server.sbom
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
@@ -78,7 +78,7 @@ jobs:
           echo "version=$v" >> "$GITHUB_OUTPUT"
           f="docs/releases/v$v.md"
           { echo 'body<<NOTES_EOF'; if [ -f "$f" ]; then cat "$f"; fi; echo; echo 'NOTES_EOF'; } >> "$GITHUB_OUTPUT"
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', steps.notes.outputs.version) }}
           name: Evelopment Games Designer Server v${{ steps.notes.outputs.version }}
